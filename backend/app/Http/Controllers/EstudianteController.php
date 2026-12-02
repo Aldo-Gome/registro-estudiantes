@@ -77,4 +77,13 @@ public function update(Request $request, int $id): RedirectResponse
     return redirect()->route('estudiantes.index')
         ->with('exito', 'Estudiante actualizado correctamente.');
 }
+
+public function destroy(int $id): RedirectResponse
+{
+    $estudiante = Estudiante::findOrFail($id);
+    $estudiante->delete();
+
+    return redirect()->route('estudiantes.index')
+        ->with('exito', 'Estudiante eliminado correctamente.');
+}
 }
