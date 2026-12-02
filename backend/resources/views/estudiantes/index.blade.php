@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de estudiantes</title>
+</head>
+<body>
+    <main>
+        <h1>Listado de estudiantes</h1>
+        <p><a href="{{ route('dashboard') }}">Volver al panel</a></p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">DNI</th>
+                    <th scope="col">Nombre</th>
+                    <th scope="col">Fecha de nacimiento</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse ($estudiantes as $estudiante)
+                    <tr>
+                        <td>{{ $estudiante->dni }}</td>
+                        <td>{{ $estudiante->nombre }}</td>
+                        <td>{{ $estudiante->fecha_nacimiento }}</td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="3">Todavía no hay estudiantes registrados.</td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>
