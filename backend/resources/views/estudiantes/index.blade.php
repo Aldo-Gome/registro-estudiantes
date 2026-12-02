@@ -9,6 +9,12 @@
         <h1>Listado de estudiantes</h1>
         <p><a href="{{ route('dashboard') }}">Volver al panel</a></p>
 
+        <p><a href="{{ route('estudiantes.create') }}">Registrar estudiante</a></p>
+
+        @if (session('exito'))
+            <p role="status">{{ session('exito') }}</p>
+        @endif
+
         <table>
             <thead>
                 <tr>
