@@ -30,4 +30,12 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/estudiantes', [EstudianteController::class, 'store'])
         ->name('estudiantes.store');
+    
+    Route::get('/estudiantes/{id}/editar', [EstudianteController::class, 'edit'])
+    ->whereNumber('id')
+    ->name('estudiantes.edit');
+
+    Route::put('/estudiantes/{id}', [EstudianteController::class, 'update'])
+    ->whereNumber('id')
+    ->name('estudiantes.update');
 });

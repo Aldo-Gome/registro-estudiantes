@@ -21,6 +21,7 @@
                     <th scope="col">DNI</th>
                     <th scope="col">Nombre</th>
                     <th scope="col">Fecha de nacimiento</th>
+                    <th scope="col">Acciones</th>
                 </tr>
             </thead>
             <tbody>
@@ -29,10 +30,13 @@
                         <td>{{ $estudiante->dni }}</td>
                         <td>{{ $estudiante->nombre }}</td>
                         <td>{{ $estudiante->fecha_nacimiento }}</td>
+                        <td>
+                            <a href="{{ route('estudiantes.edit', $estudiante->id) }}">Editar</a>
+                        </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="3">Todavía no hay estudiantes registrados.</td>
+                        <td colspan="4">Todavía no hay estudiantes registrados.</td>
                     </tr>
                 @endforelse
             </tbody>
